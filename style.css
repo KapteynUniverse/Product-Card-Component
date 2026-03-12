@@ -1,0 +1,246 @@
+@font-face {
+  font-family: Montserrat;
+  src:
+    local("Montserrat"), url("./assets/fonts/Montserrat-VariableFont_wght.ttf");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src:
+    local("Fraunces"),
+    url("./assets/fonts/Fraunces-VariableFont_SOFT\,WONK\,opsz\,wght.ttf");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  /* Primary */
+  --dark-cyan: hsl(158, 36%, 37%);
+  --cream: hsl(30, 38%, 92%);
+  /* Neutral */
+  --very-dark-blue: hsl(212, 21%, 14%);
+  --grayish-blue: hsl(228, 12%, 48%);
+  --white: hsl(0, 0%, 100%);
+  --fs-p: 0.875rem;
+  --fw-500: 500;
+  --fw-montserrat-700: 700;
+}
+
+/* RESET */
+/* Josh Comeau custom css reset */
+/* https://www.joshwcomeau.com/css/custom-css-reset/ */
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+*:not(dialog) {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 4. Add accessible line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+source,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+  isolation: isolate;
+}
+
+/* BASE STYLES */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+body {
+  font-family: Fraunces;
+  font-size: var(--fs-p);
+  background-color: var(--cream);
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.product {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--white);
+  border-radius: 1em;
+  width: min(90%, 36.25rem);
+  justify-self: center;
+}
+
+picture,
+img {
+  border-radius: 1em 1em 0 0;
+  object-fit: contain;
+  height: auto;
+  flex: 0.6;
+}
+
+.figcaption {
+  margin-bottom: 0.75em;
+  color: var(--grayish-blue);
+  letter-spacing: 0.25em;
+  font-family: Montserrat;
+  text-transform: uppercase;
+}
+
+.details {
+  padding: 1.5em;
+  flex: 0.4;
+}
+
+.title {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--very-dark-blue);
+}
+
+.sub-title {
+  color: var(--grayish-blue);
+  font-family: Montserrat;
+}
+
+.price-tag {
+  color: var(--dark-cyan);
+  font-size: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+span + s {
+  color: var(--grayish-blue);
+  font-size: 0.875rem;
+  font-family: Montserrat;
+  font-weight: var(--fw-500);
+}
+
+.add-to-cart {
+  width: 100%;
+  border-radius: 0.5em;
+  border-color: transparent;
+  background-color: var(--dark-cyan);
+  color: var(--white);
+  padding-block: 1em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1em;
+}
+
+.add-to-cart:hover {
+  cursor: pointer;
+  background-color: #1a4031;
+}
+
+.add-to-cart > img {
+  width: 1.3em;
+  height: 1.3em;
+}
+
+.sub-title,
+.price-tag,
+.add-to-cart {
+  margin-top: 0.75em;
+}
+
+@media screen and (min-width: 600px) {
+  .product {
+    flex-direction: row;
+  }
+  picture,
+  img {
+    border-radius: 1em 0 0 1em;
+  }
+
+  .details {
+    padding: 1em 2.5em;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    gap: 1rem;
+  }
+
+  .price-tag > span {
+    right: 10%;
+  }
+  .sub-title,
+  .price-tag,
+  .add-to-cart {
+    margin-top: 0;
+  }
+}
