@@ -54,7 +54,7 @@ While building this project, I improved my understanding of:
 
 - Using screen reader only (sr-only) text to provide additional context for assistive technologies
 
-- The difference between the <s> and <del> elements and when to use them
+- The difference between the `<s>` and `<del>` elements and when to use them
 
 - Structuring components in a clean and maintainable way
 
